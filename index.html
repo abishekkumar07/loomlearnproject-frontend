@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoomLearn</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">LL</div>
+                <div>
+                    <h1>LoomLearn</h1>
+                    <p>Academic learning hub</p>
+                </div>
+            </div>
+
+            <section class="auth-panel" id="authPanel">
+                <div class="tabs" role="tablist" aria-label="Authentication mode">
+                    <button class="tab active" id="loginTab" type="button">Login</button>
+                    <button class="tab" id="registerTab" type="button">Register</button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <label>Email
+                        <input name="email" type="email" placeholder="Enter email" autocomplete="off" required>
+                    </label>
+                    <label>Password
+                        <input name="password" type="password" placeholder="Enter password" autocomplete="new-password" required>
+                    </label>
+                    <button class="primary" type="submit">Sign in</button>
+                </form>
+
+                <form id="registerForm" class="auth-form hidden">
+                    <label>Full name
+                        <input name="fullName" type="text" placeholder="Your name" required>
+                    </label>
+                    <label>Email
+                        <input name="email" type="email" placeholder="Enter email" autocomplete="off" required>
+                    </label>
+                    <label>Password
+                        <input name="password" type="password" placeholder="Enter password" autocomplete="new-password" required>
+                    </label>
+                    <label>Role
+                        <select name="role">
+                            <option value="LEARNER">Learner</option>
+                            <option value="MENTOR">Mentor</option>
+                            <option value="SUPPORT_AGENT">Support agent</option>
+                        </select>
+                    </label>
+                    <label>Department
+                        <input name="department" type="text" placeholder="Computer Science">
+                    </label>
+                    <label>Bio
+                        <textarea name="bio" rows="3" placeholder="Short introduction"></textarea>
+                    </label>
+                    <button class="primary" type="submit">Create account</button>
+                </form>
+            </section>
+
+            <section class="profile hidden" id="profilePanel">
+                <p class="eyebrow">Signed in</p>
+                <h2 id="profileName"></h2>
+                <p id="profileMeta"></p>
+                <button class="secondary" id="logoutBtn" type="button">Sign out</button>
+            </section>
+        </aside>
+
+        <section class="workspace">
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Welcome to LoomLearn</h2>
+                </div>
+                <div class="status" id="status">Not signed in</div>
+            </header>
+
+            <section class="stats" id="stats"></section>
+
+            <section class="grid">
+                <article class="panel large">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Catalog</p>
+                            <h3>Courses</h3>
+                        </div>
+                        <button class="secondary hidden" id="refreshBtn" type="button">Refresh</button>
+                    </div>
+                    <div id="coursesList" class="list empty-state">Sign in to load courses.</div>
+                </article>
+
+                <article class="panel" id="courseFormPanel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Mentor/Admin</p>
+                            <h3>Create course</h3>
+                        </div>
+                    </div>
+                    <form id="courseForm" class="stack">
+                        <label>Title
+                            <input name="title" type="text" placeholder="Java Fundamentals" required>
+                        </label>
+                        <label>Category
+                            <input name="category" type="text" placeholder="Programming" required>
+                        </label>
+                        <label>Price
+                            <input name="price" type="number" min="0" step="0.01" value="0" required>
+                        </label>
+                        <label>Description
+                            <textarea name="description" rows="4" placeholder="What learners will study" required></textarea>
+                        </label>
+                        <button class="primary" type="submit">Add course</button>
+                    </form>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Course subjects</p>
+                            <h3>Available subjects</h3>
+                        </div>
+                    </div>
+                    <div id="subjectsList" class="chips empty-state">Sign in to load subjects.</div>
+                </article>
+
+                <article class="panel hidden" id="enrollmentsPanel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow" id="enrollmentsEyebrow">My learning</p>
+                            <h3 id="enrollmentsTitle">Enrollments</h3>
+                        </div>
+                    </div>
+                    <div id="enrollmentsList" class="list empty-state">Enroll in a course to see it here.</div>
+                </article>
+
+                <article class="panel hidden" id="adminPanel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Admin</p>
+                            <h3>Pending mentors</h3>
+                        </div>
+                    </div>
+                    <div id="pendingMentorsList" class="list empty-state">No pending mentors.</div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+</body>
+</html>
